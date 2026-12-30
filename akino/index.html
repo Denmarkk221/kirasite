@@ -25,7 +25,7 @@ async function openGift(){
  p.textContent='Загружаю воспоминания…'
  try{
  const key=await crypto.subtle.importKey('jwk',{kty:'oct',k:hash},'AES-GCM',false,['decrypt'])
- const response=await fetch('./winter.bin?v=d8f47c5ceae9bc181e429228')
+ const response=await fetch('./winter.bin?v=22c4da860645e37ed5467093')
  if(!response.ok)throw Error()
  const data=new Uint8Array(await response.arrayBuffer())
  const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))

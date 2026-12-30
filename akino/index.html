@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Только для тебя ♥</title>
+<style>body{background:radial-gradient(ellipse at bottom,#492755,#131330);color:#fff3dc;display:grid;place-items:center;min-height:100dvh;margin:0;font:20px system-ui;text-align:center}b{color:#ffb6bc;font-size:45px}main{max-width:85vw}</style>
+<main><b>♥</b><p>Открой полную ссылку из сообщения</p></main>
+<script>
+async function openGift(){
+ const hash=location.hash.slice(1),p=document.querySelector('p')
+ if(!hash)return
+ p.textContent='Загружаю воспоминания…'
+ try{
+ const key=await crypto.subtle.importKey('jwk',{kty:'oct',k:hash},'AES-GCM',false,['decrypt'])
+ const response=await fetch('./winter.bin')
+ if(!response.ok)throw Error()
+ const data=new Uint8Array(await response.arrayBuffer())
+ const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))
+ document.open()
+ document.write(new TextDecoder().decode(html))
+ document.close()
+ }catch{p.textContent='Проверь интернет и открой полную ссылку ещё раз.'}
+}
+openGift()
+</script></html>

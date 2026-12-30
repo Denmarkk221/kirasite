@@ -2,12 +2,26 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Только для тебя ♥</title>
-<style>body{background:radial-gradient(ellipse at bottom,#492755,#131330);color:#fff3dc;display:grid;place-items:center;min-height:100dvh;margin:0;font:20px system-ui;text-align:center}b{color:#ffb6bc;font-size:45px}main{max-width:85vw}</style>
-<main><b>♥</b><p>Открой полную ссылку из сообщения</p></main>
+<style>
+body{background:radial-gradient(ellipse at bottom,#492755,#131330);color:#fff3dc;display:grid;place-items:center;min-height:100vh;min-height:100dvh;margin:0;font:20px system-ui;text-align:center}
+main{max-width:85vw}
+.heart{display:grid;place-items:center;position:relative;width:84px;height:84px;margin:auto;color:#ffb6bc;filter:drop-shadow(0 0 12px #ff8da859)}
+.spinner{display:none;position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px #ffd6de22}
+.loading .spinner{display:block;animation:turn 1.25s linear infinite}
+.spinner::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 8%,#ff91b6 70%,#ffe8ab);mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),black calc(100% - 3px))}
+.spinner::after{content:'';position:absolute;top:-6px;left:calc(50% - 7px);width:14px;height:15px;background:#fff2bf;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.loading .spinner{animation:breathe 1.5s ease-in-out infinite alternate}}
+@keyframes breathe{from{opacity:.45}to{opacity:1}}
+</style>
+<main><div class="heart" aria-hidden="true"><svg width="38" height="34" viewBox="0 0 38 34"><path fill="currentColor" d="M19 33 4 18C-7 6 9-7 19 6 29-7 45 6 34 18Z"/></svg><span class="spinner"></span></div>
+<p role="status">Открой полную ссылку из сообщения</p></main>
 <script>
 async function openGift(){
  const hash=location.hash.slice(1),p=document.querySelector('p')
  if(!hash)return
+ const main=document.querySelector('main')
+ main.classList.add('loading')
  p.textContent='Загружаю воспоминания…'
  try{
  const key=await crypto.subtle.importKey('jwk',{kty:'oct',k:hash},'AES-GCM',false,['decrypt'])
@@ -18,7 +32,10 @@ async function openGift(){
  document.open()
  document.write(new TextDecoder().decode(html))
  document.close()
- }catch{p.textContent='Проверь интернет и открой полную ссылку ещё раз.'}
+ }catch{
+   main.classList.remove('loading')
+   p.textContent='Проверь интернет и открой полную ссылку ещё раз.'
+ }
 }
 openGift()
 </script></html>
